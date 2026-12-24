@@ -1,0 +1,13 @@
+[mysqld]
+# Lab 6 - MariaDB server_audit plugin configuration
+# Docs: https://mariadb.com/kb/en/mariadb-audit-plugin/
+plugin_load_add               = server_audit
+server_audit                  = FORCE_PLUS_PERMANENT
+server_audit_logging          = ON
+server_audit_output_type      = file
+server_audit_file_path        = /var/log/mysql/server_audit.log
+server_audit_file_rotate_size = 1000000
+server_audit_file_rotations   = 5
+server_audit_events           = CONNECT,QUERY,TABLE
+server_audit_incl_users       = svc_app,root
+server_audit_excl_users       =

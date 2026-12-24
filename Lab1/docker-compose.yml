@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ia385-lab1-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-ChangeMe_Lab1!}
+      MYSQL_DATABASE: iaclass
+    ports:
+      - "3306:3306"
+    volumes:
+      - lab1-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  client:
+    image: mysql:8.4
+    container_name: ia385-lab1-client
+    depends_on:
+      mysql:
+        condition: service_healthy
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  lab1-mysql-data:

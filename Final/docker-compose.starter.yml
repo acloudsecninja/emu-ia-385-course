@@ -1,0 +1,47 @@
+# ============================================================
+# FINAL CAPSTONE - STARTER STACK
+# This is a MINIMAL skeleton. Your job is to extend it into a
+# production-grade, security-hardened stack per final.md.
+# You may change anything except the requirement categories.
+# ============================================================
+services:
+  web:
+    build: ./app
+    container_name: final-web
+    environment:
+      VULN_MODE: "false"
+      DB_HOST: db
+      DB_USER: svc_app
+      DB_PASS: ${DB_APP_PASSWORD:?set in .env}
+      DB_NAME: storefront
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    # TODO: resource limits, read-only fs, no-new-privileges, healthcheck
+
+  db:
+    image: mariadb:11.4          # or mysql:8.4 - justify your choice
+    container_name: final-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
+      MARIADB_DATABASE: storefront
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./conf:/etc/mysql/conf.d:ro
+      - final-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+    # TODO: TLS, audit config mount, secrets handling
+
+  # TODO (choose at least two):
+  #   - audit/logging sidecar (e.g., audit log shipper or fluent-bit)
+  #   - WAF / reverse proxy (nginx, traefik, or ModSecurity CRS)
+  #   - scheduled backup job container
+  #   - monitoring (prometheus mysqld_exporter)
+
+volumes:
+  final-db-data:

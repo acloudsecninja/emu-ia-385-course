@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ia385-lab2-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: shopdb
+      # NOTE: Lab 2 starts INTENTIONALLY INSECURE. MYSQL_USER grants a
+      # pre-seeded account; the point of the lab is to find and fix the
+      # misconfigurations, then re-verify.
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: app123
+    ports:
+      - "3306:3306"
+    volumes:
+      # Swap this mount between conf/insecure.cnf and conf/secure.cnf
+      - ./conf/insecure.cnf:/etc/mysql/conf.d/lab.cnf:ro
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - lab2-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  client:
+    image: mysql:8.4
+    container_name: ia385-lab2-client
+    depends_on:
+      mysql:
+        condition: service_healthy
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  lab2-mysql-data:

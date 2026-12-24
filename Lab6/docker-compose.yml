@@ -1,0 +1,67 @@
+services:
+  db:
+    image: mariadb:11.4
+    container_name: ia385-lab6-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-RootPass!385}
+      MARIADB_DATABASE: storefront
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./conf/audit.cnf:/etc/mysql/conf.d/audit.cnf:ro
+      - lab6-db-data:/var/lib/mysql
+      - lab6-audit-logs:/var/log/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./app
+    container_name: ia385-lab6-web
+    environment:
+      VULN_MODE: "false"         # parameterized queries ON
+      DB_HOST: db
+      DB_USER: svc_app
+      DB_PASS: SvcApp!2026
+      DB_NAME: storefront
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+
+  web-vuln:
+    build: ./app
+    container_name: ia385-lab6-web-vuln
+    environment:
+      VULN_MODE: "true"          # kept as the "before" control for comparison
+      DB_HOST: db
+      DB_USER: svc_app
+      DB_PASS: SvcApp!2026
+      DB_NAME: storefront
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5001:5000"
+    profiles: ["demo"]           # bring up only to demo attack-vs-defense
+
+  sqlmap:
+    build: ./tools
+    container_name: ia385-lab6-sqlmap
+    depends_on: [web]
+    profiles: ["tools"]
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    container_name: ia385-lab6-zap
+    depends_on: [web]
+    profiles: ["tools"]
+    volumes:
+      - ./zap:/zap/wrk:rw
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  lab6-db-data:
+  lab6-audit-logs:

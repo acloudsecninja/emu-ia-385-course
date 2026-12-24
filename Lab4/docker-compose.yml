@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ia385-lab4-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootPass!385}
+      MYSQL_DATABASE: payroll
+    volumes:
+      - ./init/mysql.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
+      - lab4-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ia385-lab4-mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-Str0ng!Passw0rd}
+      MSSQL_PID: Developer
+    volumes:
+      - lab4-mssql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $${MSSQL_SA_PASSWORD} -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  oracle:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    container_name: ia385-lab4-oracle
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Or@clePass1}
+    volumes:
+      - lab4-oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+
+volumes:
+  lab4-mysql-data:
+  lab4-mssql-data:
+  lab4-oracle-data:

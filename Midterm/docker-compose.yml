@@ -1,0 +1,48 @@
+# ============================================================
+# MIDTERM - INTENTIONALLY INSECURE STACK - DO NOT FIX THIS FILE
+# Copy the whole Midterm/ directory into your student repo first.
+# Every "fix" you make belongs in YOUR copy - this file is the
+# untouched "before" evidence for your report.
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: midterm-mysql
+    environment:
+      # ISSUE: empty root password
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: webapp
+      # ISSUE: secrets committed in plaintext
+      MYSQL_USER: webapp
+      MYSQL_PASSWORD: password
+    # ISSUE: database port published to the host
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./conf/insecure.cnf:/etc/mysql/conf.d/midterm.cnf:ro
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - midterm-mysql-data:/var/lib/mysql
+    # ISSUE: container runs with no healthcheck and default ulimits
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost || exit 1"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: ./app
+    container_name: midterm-web
+    environment:
+      # ISSUE: app connects as root
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASS: ""
+      DB_NAME: webapp
+      VULN_MODE: "true"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "80:5000"
+
+volumes:
+  midterm-mysql-data:
