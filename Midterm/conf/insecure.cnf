@@ -1,0 +1,5 @@
+[mysqld]
+# MIDTERM - intentionally insecure config
+bind-address   = 0.0.0.0
+local_infile   = 1
+# no secure_file_priv, no TLS, no logging, no connection limits

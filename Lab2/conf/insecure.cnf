@@ -1,0 +1,17 @@
+[mysqld]
+# INTENTIONALLY INSECURE — Lab 2 baseline. Find every problem.
+
+bind-address          = 0.0.0.0
+port                  = 3306
+
+# Dangerous: lets LOAD DATA LOCAL INFILE read files off the client host.
+local_infile          = 1
+
+# No secure_file_priv => LOAD_FILE() / SELECT ... INTO OUTFILE can touch
+# any path the mysqld OS user can reach.
+# secure_file_priv is deliberately NOT set.
+
+# Verbose errors and old auth are left at defaults on purpose.
+
+[mysql]
+local-infile          = 1

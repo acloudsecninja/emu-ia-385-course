@@ -1,0 +1,27 @@
+[mysqld]
+# Reference hardened config for Lab 2. Compare line-by-line with insecure.cnf.
+
+bind-address          = 0.0.0.0          # required inside docker network; keep port unpublished instead
+port                  = 3306
+
+local_infile          = 0                # block LOAD DATA LOCAL INFILE
+secure_file_priv      = /var/lib/mysql-files   # restrict file IO to a controlled dir
+
+skip_name_resolve     = 1                # auth by IP only — defeats DNS-based host spoofing
+max_connect_errors    = 10               # slow down password guessing
+connect_timeout       = 10
+
+# Logging for auditability (Lab 6 builds on this)
+general_log           = 0                # keep off in prod; enable only for debugging
+log_error_verbosity   = 3
+slow_query_log        = 1
+slow_query_log_file   = /var/lib/mysql/slow.log
+
+# Transport security (Part 4 of the lab generates certs and turns this on)
+# require_secure_transport = 1
+# ssl_ca    = /etc/mysql/certs/ca.pem
+# ssl_cert  = /etc/mysql/certs/server-cert.pem
+# ssl_key   = /etc/mysql/certs/server-key.pem
+
+[mysql]
+local-infile          = 0
