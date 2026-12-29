@@ -118,7 +118,7 @@ Students are required to record their desktop for lab and assignment submissions
 - Review course format, expectations, and syllabus
 - Set up Slack communication channel
 - Lab upload expectations
-- Slide decks: Week 1 — Professor Introductions / Technology Requirements
+- Slide decks: Week 1 — Professor Introductions / Technology Requirements *(deck link TBD — posted in Canvas)*
 - Video: Week 1 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -134,7 +134,7 @@ Students are required to record their desktop for lab and assignment submissions
 - GitHub.com account creation and repository setup — Student Upload Repo (private) · Course Reference Repo (public)
 - Docker fundamentals: images, containers, `docker compose`, networking between containers
 - Overview of course labs and GitHub workflow, plus validation of your own Git configuration
-- Slide deck: Week 2 — GitHub Configuration, Docker & Tooling Setup
+- Slide deck: Week 2 — GitHub Configuration, Docker & Tooling Setup *(deck link TBD — posted in Canvas)*
 - Video: Week 2 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -146,7 +146,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - The nature of information systems security — threats, vulnerabilities, operational security types, the security life cycle, multilayered security architecture
 - Database fundamentals review — DBMS components, schemas, tables, SQL DDL/DML refresher
-- Slide deck: Week 3 — Security & Information Technology, Database Review
+- Slide deck: Week 3 — Security & Information Technology, Database Review *(deck link TBD — posted in Canvas)*
 - Video: Week 3 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -158,7 +158,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - MySQL architecture — server layers, storage engines, privilege tables, network listeners
 - Secure installation and configuration in Docker — bind address, root account, anonymous users, test databases, TLS, secure-file-priv, local-infile
-- Slide deck: Week 4 — Database Installation & Hardening: MySQL
+- Slide deck: Week 4 — Database Installation & Hardening: MySQL *(deck link TBD — posted in Canvas)*
 - Video: Week 4 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -169,7 +169,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - Microsoft SQL Server architecture — instances, schemas, securables, TDS endpoint
 - Secure installation and configuration in Docker — SA account, server logins, CLR, xp_cmdshell surface, encryption
-- Slide deck: Week 5 — Database Installation & Hardening: SQL Server
+- Slide deck: Week 5 — Database Installation & Hardening: SQL Server *(deck link TBD — posted in Canvas)*
 - Video: Week 5 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -181,7 +181,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - Oracle architecture — instance vs. database, tablespaces, profiles, the data dictionary, TNS listener
 - Secure installation and configuration in Docker — Oracle XE container, SYS/SYSTEM separation, default accounts
-- Slide deck: Week 6 — Database Installation & Hardening: Oracle
+- Slide deck: Week 6 — Database Installation & Hardening: Oracle *(deck link TBD — posted in Canvas)*
 - Video: Week 6 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -191,7 +191,7 @@ Students are required to record their desktop for lab and assignment submissions
 
 **This Week:**
 - Authentication vs. authorization — password policies, profiles, roles, grants/revokes, least privilege across MySQL, MSSQL, and Oracle
-- Slide deck: Week 7 — Passwords, Profiles, Privileges & Roles
+- Slide deck: Week 7 — Passwords, Profiles, Privileges & Roles *(deck link TBD — posted in Canvas)*
 - Video: Week 7 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -204,7 +204,7 @@ Students are required to record their desktop for lab and assignment submissions
 - How web applications talk to databases — the request/response path, the app layer as the attack surface
 - OWASP Top 10 overview with emphasis on injection — where SQLi sits in the threat model
 - Midterm preview and Q&A
-- Slide deck: Week 8 — Web Application Security Fundamentals
+- Slide deck: Week 8 — Web Application Security Fundamentals *(deck link TBD — posted in Canvas)*
 - Video: Week 8 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -228,7 +228,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - SQL injection anatomy — how unsanitized input becomes query structure
 - Identification techniques — error-based, boolean-based, UNION probing, tautologies
-- Slide deck: Week 10 — SQL Injection I: Identification
+- Slide deck: Week 10 — SQL Injection I: Identification *(deck link TBD — posted in Canvas)*
 - Video: Week 10 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -239,7 +239,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - Automated exploitation — sqlmap techniques, banner/table/column enumeration, data extraction
 - Blind and time-based injection — inference when the application returns no errors
-- Slide deck: Week 11 — SQL Injection II: Exploitation
+- Slide deck: Week 11 — SQL Injection II: Exploitation *(deck link TBD — posted in Canvas)*
 - Video: Week 11 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -251,7 +251,7 @@ Students are required to record their desktop for lab and assignment submissions
 **This Week:**
 - Defense in depth — parameterized queries/prepared statements, stored procedures, least-privilege DB accounts, input validation, WAFs
 - Verifying a fix — re-exploit the patched endpoint and prove the vulnerability is closed
-- Slide deck: Week 12 — SQL Injection III: Defense
+- Slide deck: Week 12 — SQL Injection III: Defense *(deck link TBD — posted in Canvas)*
 - Video: Week 12 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -264,7 +264,7 @@ Students are required to record their desktop for lab and assignment submissions
 - Audit objectives — who/what/when, accountability, forensic value
 - Audit mechanisms — general/audit logs, statement auditing, privilege auditing, object access auditing across MySQL, MSSQL, and Oracle
 - Audit policy design — what to log, storage, rotation, tamper protection
-- Slide deck: Week 13 — Database Security Auditing
+- Slide deck: Week 13 — Database Security Auditing *(deck link TBD — posted in Canvas)*
 - Video: Week 13 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -277,7 +277,7 @@ Students are required to record their desktop for lab and assignment submissions
 - The security testing methodology — reconnaissance, vulnerability scanning, penetration testing, reporting
 - Open-source tooling — CIS benchmarks, OWASP ZAP, sqlmap as a verification tool
 - Building a repeatable test pipeline in Docker
-- Slide deck: Week 14 — Database Security Testing
+- Slide deck: Week 14 — Database Security Testing *(deck link TBD — posted in Canvas)*
 - Video: Week 14 lecture will be posted to Slack after class each week.
 
 **Student To-Do List:**
@@ -355,7 +355,6 @@ EMU's University Writing Center (UWC) offers writing resources and support to al
 | Resource | Link |
 |---|---|
 | Course Reference Repo (public) | https://github.com/acloudsecninja/emu-ia-385-course |
-| Weekly Lecture Slide Decks (Weeks 1–16) | _link TBD — slides will be posted here / in Canvas_ |
 | Student Upload Repo (private) | https://github.com/acloudsecninja-emu-org/emu-ia-385-winter-2026 |
 | Lab 1 — GitHub, Docker & Tooling Setup | Lab1/lab1.md |
 | Lab 2 — MySQL Installation & Hardening | Lab2/lab2.md |
