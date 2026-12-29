@@ -1,7 +1,7 @@
 # Lab 1 — GitHub, Docker & Tooling Setup (50 pts)
 
 **Due:** Week 2 — see Canvas for the authoritative due date.
-**Submission:** Screen recording (.wmv) + a short findings write-up via Google Drive share link, plus proof of your GitHub repo setup.
+**Submission:** Screen recording (.wmv) + a short findings write-up via a pull request in your private student upload repo, with the PR link submitted in Canvas.
 
 ## Objectives
 
@@ -90,4 +90,4 @@ docker compose down -v     # -v removes the volume for a clean slate
 
 - [ ] Screen recording (.wmv) showing: clone, PR, `docker run hello-world`, `docker compose up -d`, the `SELECT` output, and `docker compose down -v`
 - [ ] Write-up answering Q1–Q4
-- [ ] Google Drive share link submitted in Canvas
+- [ ] PR link in your private student upload repo submitted in Canvas

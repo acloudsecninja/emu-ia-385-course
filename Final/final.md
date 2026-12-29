@@ -2,6 +2,7 @@
 
 **Due:** Week 15/16 — see Canvas for the authoritative due date.
 **Format:** Individual capstone build + threat model document + demo video (.wmv) + live or recorded walkthrough.
+**Submission:** Pull request to your private student upload repo on a `final` branch containing the full stack, threat model doc, and evidence; PR link submitted in Canvas along with your .wmv recording.
 
 ## Mission
 

@@ -3,6 +3,7 @@
 **Due:** Week 9 — see Canvas for the authoritative due date.
 **Format:** Individual, hands-on Docker practical + written findings report + screen recording (.wmv).
 **Time expectation:** Designed to be completable within one sitting (~2–3 hours).
+**Submission:** Pull request to your private student upload repo on a `midterm` branch containing your findings report, hardened stack, and evidence; PR link submitted in Canvas along with your .wmv recording.
 
 ## Scenario
 

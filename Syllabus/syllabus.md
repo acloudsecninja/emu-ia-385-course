@@ -17,7 +17,7 @@ Eastern Michigan University · School of Information Security & Applied Computin
 
 - All materials — assignments, lecture notes, lab instructions — remain the copyright of Ryan Weber.
 - Materials are for individual student use only. Do NOT copy, modify, or distribute.
-- At semester end, access to all materials within Google Drive and Canvas, Github (besides public information) will be revoked.
+- At semester end, access to all materials within GitHub and Canvas (besides public information) will be revoked.
 
 ## Course Information
 
@@ -86,7 +86,7 @@ No textbook is required for this course. All readings, resources, and lab materi
 
 - All labs, video uploads, and assignments must be completed by their predetermined due date.
 - Late submissions will be accepted but graded accordingly and is at instructor discretion — partial credit may apply or you may get a 0 if you have not communicated your issues or any personal issue was not sent via email.
-- Submissions must be sent via a Google Drive share link to the instructor email only. The instructor reserves the right to adjust point values due to unforeseen issues. Canvas is the authoritative source for due dates. The syllabus is the source of truth for policies.
+- All work is submitted as a pull request in your private student upload repo (`emu-ia-385-winter-2026`); the PR link is then posted to the matching Canvas assignment. Large artifacts (e.g., .wmv recordings) are uploaded to the repo release or the method specified in Canvas for that assignment. The instructor reserves the right to adjust point values due to unforeseen issues. Canvas is the authoritative source for due dates. The syllabus is the source of truth for policies.
 - Critical changes will be communicated via email.
 
 ## Technology Requirements

@@ -42,7 +42,7 @@ In `project/writeup.md`:
 
 - `.wmv` video (5–10 min): clone → build → run → working demo → security takeaways
 - Push `project/` + `writeup.md` to your student repo and open a PR
-- Google Drive share link + PR link submitted in Canvas
+- PR link to your private student upload repo submitted in Canvas
 
 ## Rules
 

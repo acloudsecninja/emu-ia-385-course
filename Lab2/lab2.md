@@ -1,7 +1,7 @@
 # Lab 2 — MySQL Installation & Hardening in Docker (50 pts)
 
 **Due:** Week 4 — see Canvas for the authoritative due date.
-**Submission:** Screen recording (.wmv) + findings write-up via Google Drive share link.
+**Submission:** Screen recording (.wmv) + findings write-up via a pull request in your private student upload repo, with the PR link submitted in Canvas.
 
 ## Scenario
 

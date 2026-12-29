@@ -1,7 +1,7 @@
 # Lab 6 — SQL Injection Defense & Database Auditing (50 pts)
 
 **Due:** Week 12 — see Canvas for the authoritative due date.
-**Submission:** Screen recording (.wmv) + write-up via Google Drive share link.
+**Submission:** Screen recording (.wmv) + write-up via a pull request in your private student upload repo, with the PR link submitted in Canvas.
 
 ## Scenario
 

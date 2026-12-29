@@ -1,7 +1,7 @@
 # Lab 3 — SQL Server + Oracle Installation & Hardening in Docker (50 pts)
 
 **Due:** Week 6 — see Canvas for the authoritative due date.
-**Submission:** Screen recording (.wmv) + comparison write-up via Google Drive share link.
+**Submission:** Screen recording (.wmv) + comparison write-up via a pull request in your private student upload repo, with the PR link submitted in Canvas.
 
 ## Scenario
 
