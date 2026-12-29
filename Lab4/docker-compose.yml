@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootPass!385}
       MYSQL_DATABASE: payroll
     volumes:
-      - ./init/mysql.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
       - lab4-mysql-data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]

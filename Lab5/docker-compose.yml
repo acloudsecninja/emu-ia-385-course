@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootPass!385}
       MYSQL_DATABASE: storefront
     volumes:
-      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
       - lab5-mysql-data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]
@@ -16,7 +16,9 @@ services:
     # NOTE: no published port - reachable only on the compose network
 
   web:
-    build: ./app
+    build:
+      context: .
+      dockerfile: Dockerfile.web
     container_name: ia385-lab5-web
     environment:
       VULN_MODE: "true"          # Lab 6 flips this to "false"
@@ -31,7 +33,9 @@ services:
       - "5000:5000"
 
   sqlmap:
-    build: ./tools
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlmap
     container_name: ia385-lab5-sqlmap
     depends_on: [web]
     profiles: ["tools"]          # start only when you need it:

@@ -51,13 +51,13 @@ Answer: what fields does each audit record contain (timestamp, user, host, query
 
 ## Part 3 — Harden the Audit Posture (10 pts)
 
-`conf/audit.cnf` currently logs **all** queries — fine for a lab, noisy for prod. Create `conf/audit-tuned.cnf` that:
+`audit.cnf` currently logs **all** queries — fine for a lab, noisy for prod. Create `audit-tuned.cnf` that:
 
 - Logs `CONNECT,QUERY_DDL,QUERY_DML_NO_SELECT` (or `TABLE` ops) instead of full `QUERY`
 - Excludes a noisy service user via `server_audit_excl_users`
 - Keeps rotation at a sane size
 
-Swap it in via the `CONF` build arg (`db/Dockerfile` bakes the conf into the image — bind-mounted `.cnf` files are world-writable on Windows and get ignored), rebuild, and show in the log that routine SELECTs are no longer captured but DDL is:
+Swap it in via the `CONF` build arg (`Dockerfile.db` bakes the conf into the image — bind-mounted `.cnf` files are world-writable on Windows and get ignored), rebuild, and show in the log that routine SELECTs are no longer captured but DDL is:
 
 ```bash
 # docker-compose.yml -> args -> CONF: audit-tuned

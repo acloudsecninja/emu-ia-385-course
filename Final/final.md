@@ -12,7 +12,7 @@ Take the starter stack in `Final/` and turn it into the **most secure version of
 
 ### A. Functional Stack (60 pts)
 
-- Web tier serving the storefront (search + login) — you may reuse `app/` or write your own in any language
+- Web tier serving the storefront (search + login) — you may reuse `app.py`/`Dockerfile.web` or write your own in any language
 - Database tier (MariaDB or MySQL — **justify your engine choice** in the write-up)
 - App fully functional for legitimate users; your demo must show a real search and a real login
 - Clean `docker compose up -d` bring-up from scratch — we will rebuild it cold from your repo

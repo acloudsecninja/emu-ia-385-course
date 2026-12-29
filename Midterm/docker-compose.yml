@@ -8,7 +8,7 @@ services:
   mysql:
     build:
       context: .
-      dockerfile: mysql/Dockerfile
+      dockerfile: Dockerfile.mysql
       args:
         CONF: insecure          # your hardened stack uses CONF=secure
     container_name: midterm-mysql
@@ -23,7 +23,7 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
       - midterm-mysql-data:/var/lib/mysql
     # ISSUE: container runs with no healthcheck and default ulimits
     healthcheck:
@@ -32,7 +32,9 @@ services:
       retries: 20
 
   web:
-    build: ./app
+    build:
+      context: .
+      dockerfile: Dockerfile.web
     container_name: midterm-web
     environment:
       # ISSUE: app connects as root

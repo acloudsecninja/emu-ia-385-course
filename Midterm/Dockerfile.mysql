@@ -3,4 +3,4 @@ FROM mysql:8.4
 # world-writable and mysqld ignores it).
 # Your hardened stack should set CONF=secure and ship conf/secure.cnf.
 ARG CONF=insecure
-COPY conf/${CONF}.cnf /etc/mysql/conf.d/midterm.cnf
+COPY ${CONF}.cnf /etc/mysql/conf.d/midterm.cnf

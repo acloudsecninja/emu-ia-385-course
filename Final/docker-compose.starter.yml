@@ -6,7 +6,9 @@
 # ============================================================
 services:
   web:
-    build: ./app
+    build:
+      context: .
+      dockerfile: Dockerfile.web
     container_name: final-web
     environment:
       VULN_MODE: "false"
@@ -24,13 +26,13 @@ services:
   db:
     build:
       context: .
-      dockerfile: db/Dockerfile   # COPYs conf/ into the image (mariadb:11.4 base)
+      dockerfile: Dockerfile.db   # COPYs audit.cnf into the image (mariadb:11.4 base)
     container_name: final-db
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
       MARIADB_DATABASE: storefront
     volumes:
-      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
       - final-db-data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]

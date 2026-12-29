@@ -2,7 +2,7 @@ services:
   db:
     build:
       context: .
-      dockerfile: db/Dockerfile
+      dockerfile: Dockerfile.db
       args:
         CONF: audit             # Part 3: switch to your tuned conf
     container_name: ia385-lab6-db
@@ -10,7 +10,7 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-RootPass!385}
       MARIADB_DATABASE: storefront
     volumes:
-      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/00-seed.sql:ro
       - lab6-db-data:/var/lib/mysql
       - lab6-audit-logs:/var/log/mysql
     healthcheck:
@@ -20,7 +20,9 @@ services:
       retries: 20
 
   web:
-    build: ./app
+    build:
+      context: .
+      dockerfile: Dockerfile.web
     container_name: ia385-lab6-web
     environment:
       VULN_MODE: "false"         # parameterized queries ON
@@ -35,7 +37,9 @@ services:
       - "5000:5000"
 
   web-vuln:
-    build: ./app
+    build:
+      context: .
+      dockerfile: Dockerfile.web
     container_name: ia385-lab6-web-vuln
     environment:
       VULN_MODE: "true"          # kept as the "before" control for comparison
@@ -51,7 +55,9 @@ services:
     profiles: ["demo"]           # bring up only to demo attack-vs-defense
 
   sqlmap:
-    build: ./tools
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlmap
     container_name: ia385-lab6-sqlmap
     depends_on: [web]
     profiles: ["tools"]

@@ -3,4 +3,4 @@ FROM mysql:8.4
 # produces a world-writable file that mysqld ignores, so we COPY instead.
 # Switch configs: change CONF to "secure" and re-run docker compose up -d --build
 ARG CONF=insecure
-COPY conf/${CONF}.cnf /etc/mysql/conf.d/lab.cnf
+COPY ${CONF}.cnf /etc/mysql/conf.d/lab.cnf

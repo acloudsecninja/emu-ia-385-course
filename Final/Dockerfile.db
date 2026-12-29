@@ -2,4 +2,4 @@
 FROM mariadb:11.4
 # Server config ships inside the image; bind-mounted .cnf from Windows is
 # world-writable and ignored by the server.
-COPY conf/ /etc/mysql/conf.d/
+COPY audit.cnf /etc/mysql/conf.d/audit.cnf

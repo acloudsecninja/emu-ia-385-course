@@ -5,7 +5,7 @@
 
 ## Scenario
 
-You inherit a MySQL 8.4 container that a previous admin deployed "quickly." The `docker-compose.yml`, `conf/insecure.cnf`, and `init/00-seed.sql` in this directory reproduce that deployment exactly. Your job: **audit it, exploit the worst misconfiguration, then harden it** — and prove each fix works.
+You inherit a MySQL 8.4 container that a previous admin deployed "quickly." The `docker-compose.yml`, `insecure.cnf`, and `seed.sql` in this directory reproduce that deployment exactly. Your job: **audit it, exploit the worst misconfiguration, then harden it** — and prove each fix works.
 
 ## Part 1 — Baseline Audit (15 pts)
 
@@ -17,7 +17,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-> The MySQL config is baked into the image by `mysql/Dockerfile` (build arg `CONF`). On Docker Desktop for Windows, bind-mounted `.cnf` files arrive world-writable and `mysqld` silently ignores them — baking the config avoids that trap and is how config should ship anyway.
+> The MySQL config is baked into the image by `Dockerfile.mysql` (build arg `CONF`). On Docker Desktop for Windows, bind-mounted `.cnf` files arrive world-writable and `mysqld` silently ignores them — baking the config avoids that trap and is how config should ship anyway.
 
 From the `client` container, enumerate the account and config surface:
 
@@ -60,7 +60,7 @@ docker compose down -v
 docker compose up -d --build
 ```
 
-2. Replace the seed accounts with least-privilege equivalents. In `init/00-seed.sql` (a fresh volume re-runs it) or live SQL:
+2. Replace the seed accounts with least-privilege equivalents. In `seed.sql` (a fresh volume re-runs it) or live SQL:
 
 ```sql
 DROP USER IF EXISTS 'temp'@'%';
