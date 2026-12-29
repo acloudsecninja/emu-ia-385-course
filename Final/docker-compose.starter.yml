@@ -22,14 +22,15 @@ services:
     # TODO: resource limits, read-only fs, no-new-privileges, healthcheck
 
   db:
-    image: mariadb:11.4          # or mysql:8.4 - justify your choice
+    build:
+      context: .
+      dockerfile: db/Dockerfile   # COPYs conf/ into the image (mariadb:11.4 base)
     container_name: final-db
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
       MARIADB_DATABASE: storefront
     volumes:
       - ./init:/docker-entrypoint-initdb.d:ro
-      - ./conf:/etc/mysql/conf.d:ro
       - final-db-data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]

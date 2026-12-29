@@ -57,7 +57,12 @@ Answer: what fields does each audit record contain (timestamp, user, host, query
 - Excludes a noisy service user via `server_audit_excl_users`
 - Keeps rotation at a sane size
 
-Swap the compose mount, restart `db`, and show in the log that routine SELECTs are no longer captured but DDL is.
+Swap it in via the `CONF` build arg (`db/Dockerfile` bakes the conf into the image — bind-mounted `.cnf` files are world-writable on Windows and get ignored), rebuild, and show in the log that routine SELECTs are no longer captured but DDL is:
+
+```bash
+# docker-compose.yml -> args -> CONF: audit-tuned
+docker compose up -d --build db
+```
 
 ## Part 4 — Application-Layer Scan with OWASP ZAP (10 pts)
 

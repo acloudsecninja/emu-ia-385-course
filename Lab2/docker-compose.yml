@@ -1,6 +1,10 @@
 services:
   mysql:
-    image: mysql:8.4
+    build:
+      context: .
+      dockerfile: mysql/Dockerfile
+      args:
+        CONF: insecure          # switch to "secure" in Part 3
     container_name: ia385-lab2-mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
@@ -13,8 +17,6 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      # Swap this mount between conf/insecure.cnf and conf/secure.cnf
-      - ./conf/insecure.cnf:/etc/mysql/conf.d/lab.cnf:ro
       - ./init:/docker-entrypoint-initdb.d:ro
       - lab2-mysql-data:/var/lib/mysql
     healthcheck:

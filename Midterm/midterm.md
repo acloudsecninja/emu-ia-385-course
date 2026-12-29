@@ -36,8 +36,8 @@ Demonstrate, with captured output, at least **three** of:
 
 In your copied directory, produce a hardened stack that fixes **every** finding you reported:
 
-- `docker-compose.hardened.yml` — no published DB port (or justified), secrets via `.env`, healthchecks, least-privilege app account
-- `conf/secure.cnf` — hardened mysqld settings (Lab 2 baseline is a fair reference)
+- `docker-compose.hardened.yml` — no published DB port (or justified), secrets via `.env`, healthchecks, least-privilege app account, `CONF: secure` build arg
+- `conf/secure.cnf` — hardened mysqld settings (Lab 2 baseline is a fair reference); `mysql/Dockerfile` bakes it in (`docker cp`-style permissions, since bind mounts are world-writable on Windows and get ignored)
 - `init/seed-secure.sql` — cleaned account model (roles, scoped hosts, strong passwords)
 - `app/` — parameterized queries (`VULN_MODE=false`) and no raw error leaks
 

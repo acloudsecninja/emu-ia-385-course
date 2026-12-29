@@ -20,7 +20,7 @@ services:
     image: gvenzl/oracle-xe:21-slim-faststart
     container_name: ia385-lab3-oracle
     environment:
-      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Or@clePass1}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-OraclePass_385}
     ports:
       - "1521:1521"
     volumes:

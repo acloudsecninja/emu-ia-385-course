@@ -6,7 +6,11 @@
 # ============================================================
 services:
   mysql:
-    image: mysql:8.4
+    build:
+      context: .
+      dockerfile: mysql/Dockerfile
+      args:
+        CONF: insecure          # your hardened stack uses CONF=secure
     container_name: midterm-mysql
     environment:
       # ISSUE: empty root password
@@ -19,7 +23,6 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./conf/insecure.cnf:/etc/mysql/conf.d/midterm.cnf:ro
       - ./init:/docker-entrypoint-initdb.d:ro
       - midterm-mysql-data:/var/lib/mysql
     # ISSUE: container runs with no healthcheck and default ulimits

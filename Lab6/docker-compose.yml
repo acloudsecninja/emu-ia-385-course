@@ -1,13 +1,16 @@
 services:
   db:
-    image: mariadb:11.4
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+      args:
+        CONF: audit             # Part 3: switch to your tuned conf
     container_name: ia385-lab6-db
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-RootPass!385}
       MARIADB_DATABASE: storefront
     volumes:
       - ./init:/docker-entrypoint-initdb.d:ro
-      - ./conf/audit.cnf:/etc/mysql/conf.d/audit.cnf:ro
       - lab6-db-data:/var/lib/mysql
       - lab6-audit-logs:/var/log/mysql
     healthcheck:

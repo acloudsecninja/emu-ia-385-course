@@ -13,9 +13,11 @@ Bring the stack up **as shipped** (insecure):
 
 ```bash
 cd Lab2
-docker compose up -d
+docker compose up -d --build
 docker compose ps
 ```
+
+> The MySQL config is baked into the image by `mysql/Dockerfile` (build arg `CONF`). On Docker Desktop for Windows, bind-mounted `.cnf` files arrive world-writable and `mysqld` silently ignores them — baking the config avoids that trap and is how config should ship anyway.
 
 From the `client` container, enumerate the account and config surface:
 
@@ -50,12 +52,12 @@ Record which statements succeed and which account you ran them as. Screenshot th
 
 ## Part 3 — Harden (15 pts)
 
-1. Stop the stack, switch the compose volume mount from `conf/insecure.cnf` to `conf/secure.cnf`, and wipe the data volume for a clean rebuild:
+1. Stop the stack, change the build arg `CONF: insecure` to `CONF: secure` in `docker-compose.yml`, wipe the data volume, and rebuild:
 
 ```bash
 docker compose down -v
-# edit docker-compose.yml: ./conf/secure.cnf:/etc/mysql/conf.d/lab.cnf:ro
-docker compose up -d
+# edit docker-compose.yml: args -> CONF: secure
+docker compose up -d --build
 ```
 
 2. Replace the seed accounts with least-privilege equivalents. In `init/00-seed.sql` (a fresh volume re-runs it) or live SQL:

@@ -10,4 +10,5 @@ server_audit_file_rotate_size = 1000000
 server_audit_file_rotations   = 5
 server_audit_events           = CONNECT,QUERY,TABLE
 server_audit_incl_users       = svc_app,root
-server_audit_excl_users       =
+# NOTE: do not set server_audit_excl_users alongside incl_users - the plugin
+# resets both to empty and you end up logging everyone (see server logs).

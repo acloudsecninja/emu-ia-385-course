@@ -33,7 +33,7 @@ services:
     image: gvenzl/oracle-xe:21-slim-faststart
     container_name: ia385-lab4-oracle
     environment:
-      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Or@clePass1}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-OraclePass_385}
     volumes:
       - lab4-oracle-data:/opt/oracle/oradata
     healthcheck:

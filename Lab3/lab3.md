@@ -22,14 +22,16 @@ Connect to each:
 ```bash
 # MSSQL (from the sqlclient toolbox container)
 docker exec -it ia385-lab3-sqlclient \
-  sqlcmd -S mssql -U sa -P 'Str0ng!Passw0rd' -C -Q "SELECT @@VERSION;"
+  /opt/mssql-tools/bin/sqlcmd -S mssql -U sa -P 'Str0ng!Passw0rd' -C -Q "SELECT @@VERSION;"
 
 # Oracle (sqlplus ships inside the oracle container)
 docker exec -it ia385-lab3-oracle \
-  sqlplus sys/Or@clePass1@//localhost:1521/XEPDB1 as sysdba
+  sqlplus sys/OraclePass_385@//localhost:1521/XEPDB1 as sysdba
 ```
 
-> If your mssql-tools image lacks `sqlcmd` in PATH, run sqlcmd inside the mssql container: `docker exec -it ia385-lab3-mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Str0ng!Passw0rd' -C`
+> `sqlcmd` is not on PATH in the tools image — use the full `/opt/mssql-tools/bin/sqlcmd`. Alternatively run it inside the mssql container: `docker exec -it ia385-lab3-mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Str0ng!Passw0rd' -C`
+>
+> Git Bash users: prefix `docker exec` commands that contain container paths with `MSYS_NO_PATHCONV=1` (Git Bash rewrites `/opt/...` to a Windows path otherwise). PowerShell users are unaffected.
 
 ## Part 2 — Security Surface Inventory (15 pts)
 
@@ -66,7 +68,7 @@ docker exec -i ia385-lab3-mssql /opt/mssql-tools18/bin/sqlcmd \
 # Oracle
 docker cp oracle-hardening.sql ia385-lab3-oracle:/tmp/
 docker exec -it ia385-lab3-oracle \
-  sqlplus sys/Or@clePass1@//localhost:1521/XEPDB1 as sysdba @/tmp/oracle-hardening.sql
+  sqlplus sys/OraclePass_385@//localhost:1521/XEPDB1 as sysdba @/tmp/oracle-hardening.sql
 ```
 
 ## Part 4 — Prove It (10 pts)
