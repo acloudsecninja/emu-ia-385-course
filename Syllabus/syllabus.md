@@ -355,6 +355,7 @@ EMU's University Writing Center (UWC) offers writing resources and support to al
 | Resource | Link |
 |---|---|
 | Course Reference Repo (public) | https://github.com/acloudsecninja/emu-ia-385-course |
+| Weekly Lecture Slide Decks (Weeks 1–16) | _link TBD — slides will be posted here / in Canvas_ |
 | Student Upload Repo (private) | https://github.com/acloudsecninja-emu-org/emu-ia-385-winter-2026 |
 | Lab 1 — GitHub, Docker & Tooling Setup | Lab1/lab1.md |
 | Lab 2 — MySQL Installation & Hardening | Lab2/lab2.md |
